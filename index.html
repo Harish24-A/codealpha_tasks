@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <title>NEXORA — Social Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">N</span><span>NEXORA</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-page="search"><span class="nav-icon">⌕</span>Search</button>
+        <button class="nav-item" data-page="explore"><span class="nav-icon">▦</span>Explore</button>
+        <button class="nav-item" data-page="ways"><span class="nav-icon">◉</span>WAYS <span class="nav-pill">NEW</span></button>
+        <button class="nav-item" data-page="messages"><span class="nav-icon">✉</span>Messages <span class="count" id="messageCount">2</span></button>
+        <button class="nav-item" data-page="notifications"><span class="nav-icon">♡</span>Notifications <span class="dot"></span></button>
+      </nav>
+      <div class="side-label side-label-spaced">CREATE & YOU</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-action="create"><span class="nav-icon">＋</span>Create post</button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◎</span>Profile</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><img id="sideAvatar" src="https://i.pravatar.cc/100?img=12"><div><b id="sideName">Harish A</b><small>@harish.a</small></div><span class="online"></span></div>
+        <button class="nav-item logout" id="logoutBtn"><span class="nav-icon">↪</span>Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">N</span> NEXORA</div>
+        <div class="top-search"><span>⌕</span><input id="globalSearch" placeholder="Search creators, posts, tags..." autocomplete="off"><kbd>⌘ K</kbd></div>
+        <div class="top-actions"><button class="icon-btn" data-page="notifications" title="Notifications">♧<i></i></button><button class="create-top" data-action="create">＋ <span>Create</span></button><img class="top-avatar" id="topAvatar" src="https://i.pravatar.cc/100?img=12" alt="Profile" data-page="profile"></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="page-heading"><div><div class="eyebrow">YOUR DAILY DOSE OF INSPIRATION</div><h1>Good afternoon, <span>Harish.</span></h1><p class="muted">Here's what's happening in your universe today.</p></div><div class="date-chip">✦ <span id="todayLabel">YOUR SPACE</span></div></div>
+        <div class="home-layout">
+          <div class="feed-column">
+            <section class="panel ways-panel">
+              <div class="section-head"><div><h2>WAYS <span class="live-tag">LIVE</span></h2><p class="muted">Little moments. Big energy.</p></div><button class="text-link" data-page="ways">View all ↗</button></div>
+              <div class="ways-strip" id="waysStrip"></div>
+            </section>
+            <div class="feed-toolbar"><div><h2>Your feed</h2><p class="muted">Fresh posts from your circle</p></div><button class="filter-btn" id="feedFilter">✧ For you⌄</button></div>
+            <div id="feedList" class="feed-list"></div>
+          </div>
+          <aside class="right-column">
+            <section class="panel profile-card"><div class="card-cover"></div><img id="profileCardAvatar" class="profile-card-avatar" src="https://i.pravatar.cc/120?img=12"><h3 id="profileCardName">Harish A</h3><p class="muted">@harish.a · Creator</p><p class="profile-bio">Building ideas, collecting moments and exploring the digital universe. ✦</p><div class="stats-row"><div><b id="myPosts">0</b><small>Posts</small></div><div><b>1.2k</b><small>Followers</small></div><div><b>286</b><small>Following</small></div></div><button class="outline-btn full" data-page="profile">View profile</button></section>
+            <section class="panel suggestion-panel"><div class="section-head"><h3>People to discover</h3><button class="text-link" data-page="explore">See all</button></div><div id="suggestions"></div></section>
+            <div class="footer-links">About · Help · Privacy · Terms<br><span>© 2026 NEXORA SOCIAL</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-search">
+        <div class="page-heading"><div><div class="eyebrow">FIND YOUR PEOPLE</div><h1>Search <span>universe.</span></h1><p class="muted">Discover creators, conversations and moments.</p></div></div>
+        <div class="panel search-panel"><div class="big-search">⌕ <input id="searchInput" placeholder="Search people or captions..."></div><div id="searchResults" class="people-grid"></div></div>
+      </section>
+
+      <section class="page" id="page-explore">
+        <div class="page-heading"><div><div class="eyebrow">FRESH PERSPECTIVES</div><h1>Explore <span>what's next.</span></h1><p class="muted">A collection of moments from across NEXORA.</p></div></div>
+        <div class="explore-filters"><button class="chip active">For you</button><button class="chip">Photography</button><button class="chip">Design</button><button class="chip">Travel</button><button class="chip">Technology</button></div>
+        <div class="explore-grid" id="exploreGrid"></div>
+      </section>
+
+      <section class="page" id="page-ways">
+        <div class="page-heading"><div><div class="eyebrow">24 HOURS. YOUR MOMENT.</div><h1>Make it a <span>WAY.</span></h1><p class="muted">Share a little moment with your circle.</p></div><button class="primary-btn" data-action="addWay">＋ Add to WAYS</button></div>
+        <div class="panel ways-page-panel"><div class="ways-strip ways-large" id="allWays"></div><div class="ways-empty"><div class="empty-orb">◉</div><h2>Your moments, your universe.</h2><p class="muted">Open a WAYS circle to view a moment, or add your own.</p><button class="outline-btn" data-action="addWay">＋ Create a WAY</button></div></div>
+      </section>
+
+      <section class="page" id="page-messages">
+        <div class="page-heading"><div><div class="eyebrow">YOUR PRIVATE SPACE</div><h1>Messages<span>.</span></h1><p class="muted">Conversations that keep you connected.</p></div></div>
+        <div class="messages-layout panel"><div class="chat-sidebar"><div class="chat-search"><input id="chatSearch" placeholder="Search conversations..."></div><div id="chatContacts"></div></div><div class="chat-main"><div class="chat-placeholder" id="chatPlaceholder"><div class="empty-orb">✉</div><h2>Your inbox, your space.</h2><p class="muted">Choose a conversation to start chatting.</p></div><div class="chat-window hidden" id="chatWindow"><div class="chat-header"><img id="chatAvatar" src=""><div><b id="chatName">Creator</b><small>Active now</small></div><span class="chat-more">•••</span></div><div class="chat-messages" id="chatMessages"></div><form class="chat-compose" id="chatForm"><button type="button" id="emojiBtn">☺</button><input id="messageInput" placeholder="Write a message..." autocomplete="off"><button class="send-btn">➤</button></form></div></div></div>
+      </section>
+
+      <section class="page" id="page-notifications">
+        <div class="page-heading"><div><div class="eyebrow">STAY IN THE LOOP</div><h1>Activity<span>.</span></h1><p class="muted">The latest interactions around your posts.</p></div></div>
+        <div class="panel notification-list" id="notificationList"></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="profile-banner"></div><div class="profile-main panel"><img class="profile-large-avatar" id="largeAvatar" src="https://i.pravatar.cc/160?img=12"><div class="profile-main-top"><div><h1 id="largeName">Harish A</h1><p class="muted">@harish.a</p></div><button class="outline-btn" data-action="editProfile">✎ Edit profile</button></div><p class="profile-bio">Building ideas, collecting moments and exploring the digital universe. ✦</p><div class="profile-stats"><b><span id="profilePosts">0</span> posts</b><b>1.2k followers</b><b>286 following</b></div><div class="profile-tabs"><button class="active">▦ Posts</button><button>♡ Liked</button><button>▣ Saved</button></div><div class="explore-grid profile-grid" id="profileGrid"></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Settings<span>.</span></h1><p class="muted">Manage your NEXORA experience.</p></div></div>
+        <div class="panel settings-panel"><h2>Account preferences</h2><label>Display name<input id="settingsName" value="Harish A"></label><label>Username<input id="settingsUsername" value="harish.a"></label><label>Bio<textarea id="settingsBio">Building ideas, collecting moments and exploring the digital universe. ✦</textarea></label><label>Profile photo URL<input id="settingsAvatar" placeholder="Paste an image URL"></label><button class="primary-btn" id="saveSettings">Save changes</button><p class="muted small">Demo profile changes are saved in this browser.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="mobile-nav"><button data-page="home" class="active">⌂<small>Home</small></button><button data-page="explore">▦<small>Explore</small></button><button data-action="create">＋<small>Create</small></button><button data-page="messages">✉<small>Inbox</small></button><button data-page="profile">◎<small>Profile</small></button></div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="createModal"><button class="modal-close" data-close>×</button><div class="eyebrow">SHARE YOUR MOMENT</div><h2>Create a post</h2><form id="postForm"><label>Image URL <input id="postImage" placeholder="https://images.unsplash.com/..." required></label><label>Caption <textarea id="postCaption" placeholder="What's on your mind?" required></textarea></label><label class="upload-note">Or choose a file <input type="file" id="postFile" accept="image/*,video/*"></label><button class="primary-btn full">Publish post ↗</button></form></div>
+    <div class="modal" id="editModal"><button class="modal-close" data-close>×</button><div class="eyebrow">YOUR IDENTITY</div><h2>Edit profile</h2><form id="editForm"><label>Display name<input id="editName"></label><label>Username<input id="editUsername"></label><label>Bio<textarea id="editBio"></textarea></label><label>Profile photo URL<input id="editAvatar"></label><button class="primary-btn full">Save profile</button></form></div>
+    <div class="modal story-modal" id="storyModal"><button class="modal-close story-close" data-close>×</button><div class="story-progress"><i id="storyProgress"></i></div><div class="story-user"><img id="storyAvatar" src=""><b id="storyUsername"></b><small>now</small></div><img id="storyImage" class="story-media" src=""><video id="storyVideo" class="story-media hidden" controls playsinline></video><div class="story-caption" id="storyCaption"></div><button class="story-prev" id="storyPrev">‹</button><button class="story-next" id="storyNext">›</button></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
