@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CartCraft | Luxury Shopping</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header class="navbar">
+  <a href="#" class="logo">CART<span>CRAFT</span><i>.</i></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Collection</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" onclick="openAuth()">♙ <span>Account</span></button>
+    <button class="cart-btn" onclick="openCart()">Bag <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content reveal">
+    <p class="eyebrow">THE ART OF MODERN LIVING</p>
+    <h1>Elevate Your<br><span>Everyday.</span></h1>
+    <p class="hero-description">Discover a world of exceptional design, timeless style and carefully selected essentials.</p>
+    <a href="#shop" class="primary-btn">EXPLORE COLLECTION <span>↗</span></a>
+  </div>
+  <div class="hero-bottom">
+    <span>01 — CURATED COLLECTION</span>
+    <span>DESIGNED FOR YOU · 2026</span>
+  </div>
+  <div class="hero-orb"></div>
+</section>
+
+<section class="ticker">
+  <div class="ticker-track">
+    <span>✦ PREMIUM QUALITY</span><span>✦ TIMELESS DESIGN</span>
+    <span>✦ EXCLUSIVE COLLECTION</span><span>✦ PREMIUM QUALITY</span>
+    <span>✦ TIMELESS DESIGN</span><span>✦ EXCLUSIVE COLLECTION</span>
+  </div>
+</section>
+
+<section class="shop-section" id="shop">
+  <div class="section-heading reveal">
+    <div>
+      <p class="eyebrow">OUR COLLECTION</p>
+      <h2>Find Your <span>Signature.</span></h2>
+    </div>
+    <p class="muted">Thoughtfully selected pieces for<br>every moment of your life.</p>
+  </div>
+
+  <div class="shop-tools">
+    <input type="search" id="searchInput" placeholder="Search your favourites..." oninput="filterProducts()">
+    <select id="categoryFilter" onchange="filterProducts()">
+      <option value="All">All Collections</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Fashion">Fashion</option>
+      <option value="Shoes">Shoes</option>
+      <option value="Watches">Watches</option>
+      <option value="Accessories">Accessories</option>
+    </select>
+    <select id="sortFilter" onchange="filterProducts()">
+      <option value="default">Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+
+  <div class="result-line">
+    <span id="resultCount">Showing products</span>
+    <span>CURATED FOR YOU</span>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+  <div class="load-area">
+    <button class="outline-btn" id="loadMore" onclick="loadMore()">LOAD MORE PRODUCTS ↓</button>
+  </div>
+</section>
+
+<section class="editorial" id="about">
+  <div class="editorial-image"></div>
+  <div class="editorial-content reveal">
+    <p class="eyebrow">THE CARTCRAFT EXPERIENCE</p>
+    <h2>Not just shopping.<br><span>A lifestyle.</span></h2>
+    <p>We believe great products make everyday moments extraordinary. Explore a collection where quality meets thoughtful design.</p>
+    <a href="#shop" class="text-link">DISCOVER MORE ↗</a>
+  </div>
+</section>
+
+<section class="newsletter">
+  <p class="eyebrow">STAY IN THE LOOP</p>
+  <h2>Something <span>exceptional</span><br>is always arriving.</h2>
+  <form onsubmit="subscribe(event)">
+    <input type="email" id="emailSubscribe" placeholder="Your email address" required>
+    <button type="submit">JOIN US ↗</button>
+  </form>
+  <p id="subscribeMessage"></p>
+</section>
+</main>
+
+<footer>
+  <a href="#" class="logo">CART<span>CRAFT</span><i>.</i></a>
+  <p>Curated living. Thoughtful choices.</p>
+  <p>© 2026 CartCraft. All rights reserved.</p>
+</footer>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal" id="productModal">
+  <div class="modal-card product-detail-card">
+    <button class="modal-close" onclick="closeModal('productModal')">×</button>
+    <div id="productDetails"></div>
+  </div>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('cartModal')">×</button>
+    <p class="eyebrow">YOUR SELECTION</p>
+    <h2>Your Shopping Bag</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+    <button class="primary-btn full-btn" onclick="goCheckout()">PROCEED TO CHECKOUT →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('checkoutModal')">×</button>
+    <p class="eyebrow">ALMOST YOURS</p>
+    <h2>Checkout</h2>
+    <form id="checkoutForm">
+      <input class="form-input" name="name" placeholder="Full name" required>
+      <input class="form-input" name="phone" placeholder="10 digit mobile number" pattern="[0-9]{10}" required>
+      <textarea class="form-input" name="address" placeholder="Delivery address" required></textarea>
+      <label class="field-label">Payment method</label>
+      <select class="form-input" name="payment" required>
+        <option value="">Choose payment method</option>
+        <option>UPI</option>
+        <option>Credit / Debit Card</option>
+        <option>Net Banking</option>
+        <option>Cash on Delivery</option>
+      </select>
+      <p class="checkout-total">Order total: <strong id="checkoutTotal">₹0</strong></p>
+      <button class="primary-btn full-btn" type="submit">PLACE YOUR ORDER ↗</button>
+    </form>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="authModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('authModal')">×</button>
+    <p class="eyebrow">WELCOME TO CARTCRAFT</p>
+    <h2 id="authTitle">Create Account</h2>
+    <form id="authForm">
+      <input class="form-input" name="name" id="authName" placeholder="Your name">
+      <input class="form-input" name="email" type="email" placeholder="Email address" required>
+      <input class="form-input" name="password" type="password" placeholder="Password" minlength="6" required>
+      <button class="primary-btn full-btn" type="submit">CONTINUE ↗</button>
+    </form>
+    <p class="auth-switch" id="authSwitch">Already registered? <a href="#" onclick="toggleAuth(event)">Login</a></p>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal" id="successModal">
+  <div class="modal-card success-card">
+    <button class="modal-close" onclick="closeModal('successModal')">×</button>
+    <div class="success-icon">✓</div>
+    <p class="eyebrow">ORDER CONFIRMED</p>
+    <h2>Thank you for<br><span>choosing us.</span></h2>
+    <p id="successDetails"></p>
+    <button class="primary-btn full-btn" onclick="closeModal('successModal');showOrders()">VIEW MY ORDERS →</button>
+  </div>
+</div>
+
+<!-- ORDERS MODAL -->
+<div class="modal" id="ordersModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('ordersModal')">×</button>
+    <p class="eyebrow">YOUR PURCHASES</p>
+    <h2>My Orders</h2>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
