@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Management Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Project Management Tool</h1>
+        <p>Manage your projects and tasks easily</p>
+    </header>
+
+    <div class="container">
+
+        <section class="summary">
+            <div class="box">
+                <h3>Total Tasks</h3>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="box">
+                <h3>Pending</h3>
+                <h2 id="pending">0</h2>
+            </div>
+
+            <div class="box">
+                <h3>Completed</h3>
+                <h2 id="completed">0</h2>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Add New Task</h2>
+
+            <form id="taskForm">
+                <input type="text" id="taskName"
+                    placeholder="Enter task name" required>
+
+                <input type="text" id="assignedTo"
+                    placeholder="Assigned person">
+
+                <input type="date" id="dueDate">
+
+                <select id="priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <section class="tasks-section">
+            <h2>My Tasks</h2>
+
+            <input type="text" id="search"
+                placeholder="Search task..." oninput="displayTasks()">
+
+            <div id="taskList"></div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
